@@ -7,18 +7,46 @@ import ast
 blank = cv2.imread('assets/Solid_black.png')
 height, width, _ = blank.shape
 font = cv2.FONT_HERSHEY_SCRIPT_SIMPLEX
+saved_angles = {"left_elbow": [],
+                "right_elbow": [],
+
+                "left_shoulder": [],
+                "right_shoulder": [],
+
+                "left_thumb_joint" : [],
+                "right_thumb_joint" : [],
+
+                "left_pointer_joint" : [],
+                "right_pointer_joint" : [],
+
+                "left_middle_joint" : [],
+                "right_middle_joint" : [],
+
+                "left_ring_joint" : [],
+                "right_ring_joint" : [],
+
+                "left_pinky_joint" : [],
+                "right_pinky_joint" : []
+                
+                }
 
 def calculate_angle(a, b, c):
     a = np.array(a)
     b = np.array(b)
     c = np.array(c)
+    width_height = [width, height]
+    width_height = np.array(width_height)
+
+    a = a * width_height 
+    b = b * width_height 
+    c = c * width_height 
 
     arrow_one = b - a
     arrow_two = b - c
 
 
-    arrow_one_length = np.linalg.norm(arrow_one)
-    arrow_two_length = np.linalg.norm(arrow_two)
+    arrow_one_length = (np.linalg.norm(arrow_one)) 
+    arrow_two_length = (np.linalg.norm(arrow_two)) 
     
     dot_product = np.dot(arrow_one, arrow_two)
 
@@ -48,7 +76,45 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
         right_elbow = ast.literal_eval(row['right_elbow'])
         right_wrist = ast.literal_eval(row['right_wrist'])
 
+        left_thumb_knuckle = ast.literal_eval(row['left_thumb_knuckle'])
+        left_thumb_joint = ast.literal_eval(row['left_thumb_joint'])
+        left_thumb = ast.literal_eval(row['left_thumb'])
 
+        left_pointer_knuckle = ast.literal_eval(row['left_pointer_knuckle'])
+        left_pointer_joint = ast.literal_eval(row['left_pointer_joint'])
+        left_pointer = ast.literal_eval(row['left_pointer'])
+
+        left_middle_knuckle = ast.literal_eval(row['left_middle_knuckle'])
+        left_middle_joint = ast.literal_eval(row['left_middle_joint'])
+        left_middle = ast.literal_eval(row['left_middle'])
+
+        left_ring_knuckle = ast.literal_eval(row['left_ring_knuckle'])
+        left_ring_joint = ast.literal_eval(row['left_ring_joint'])
+        left_ring = ast.literal_eval(row['left_ring'])
+
+        left_pinky_knuckle = ast.literal_eval(row['left_pinky_knuckle'])
+        left_pinky_joint = ast.literal_eval(row['left_pinky_joint'])
+        left_pinky = ast.literal_eval(row['left_pinky'])
+
+        right_thumb_knuckle = ast.literal_eval(row['right_thumb_knuckle'])
+        right_thumb_joint = ast.literal_eval(row['right_thumb_joint'])
+        right_thumb = ast.literal_eval(row['right_thumb'])
+
+        right_pointer_knuckle = ast.literal_eval(row['right_pointer_knuckle'])
+        right_pointer_joint = ast.literal_eval(row['right_pointer_joint'])
+        right_pointer = ast.literal_eval(row['right_pointer'])
+
+        right_middle_knuckle = ast.literal_eval(row['right_middle_knuckle'])
+        right_middle_joint = ast.literal_eval(row['right_middle_joint'])
+        right_middle = ast.literal_eval(row['right_middle'])
+
+        right_ring_knuckle = ast.literal_eval(row['right_ring_knuckle'])
+        right_ring_joint = ast.literal_eval(row['right_ring_joint'])
+        right_ring = ast.literal_eval(row['right_ring'])
+
+        right_pinky_knuckle = ast.literal_eval(row['right_pinky_knuckle'])
+        right_pinky_joint = ast.literal_eval(row['right_pinky_joint'])
+        right_pinky = ast.literal_eval(row['right_pinky'])
  
 
         Body_drawn = [
@@ -71,7 +137,6 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
                 (ast.literal_eval(row['right_middle_knuckle']), ast.literal_eval(row['right_middle_joint'])), (ast.literal_eval(row['right_middle_joint']), ast.literal_eval(row['right_middle'])), #right middle
                 (ast.literal_eval(row['right_ring_knuckle']), ast.literal_eval(row['right_ring_joint'])), (ast.literal_eval(row['right_ring_joint']), ast.literal_eval(row['right_ring'])), #right ring
                 (ast.literal_eval(row['right_pinky_knuckle']), ast.literal_eval(row['right_pinky_joint'])), (ast.literal_eval(row['right_pinky_joint']), ast.literal_eval(row['right_pinky'])), #right pinky
-
                 
             ]
 
@@ -84,11 +149,34 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
 
             
         
-        cv2.putText(frame, f"{round(calculate_angle(left_shoulder, left_elbow, left_wrist)), 2}", (int((left_elbow[0] * width) - 30), int(left_elbow[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
-        cv2.putText(frame, f"{round(calculate_angle(right_shoulder, left_shoulder, left_elbow)), 2}", (int((left_shoulder[0] * width) - 30), int(left_shoulder[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
         
-        cv2.putText(frame, f"{round(calculate_angle(right_shoulder, right_elbow, right_wrist)), 2}", (int((right_elbow[0] * width) - 30), int(right_elbow[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
+        saved_angles["left_elbow"].append(round(calculate_angle(left_shoulder, left_elbow, left_wrist))) #left elbow angle
+        
+        saved_angles["left_shoulder"].append(round(calculate_angle(right_shoulder, left_shoulder, left_elbow))) #left shoulder angle
 
+        saved_angles["right_elbow"].append(round(calculate_angle(right_shoulder, right_elbow, right_wrist))) #right elbow angle
+
+        saved_angles["right_shoulder"].append(round(calculate_angle(left_shoulder, right_shoulder, right_elbow))) #right shoulder angle
+
+        saved_angles["left_thumb_joint"].append(round(calculate_angle(left_thumb, left_thumb_joint, left_thumb_knuckle))) #left thumb joint
+
+        saved_angles["right_thumb_joint"].append(round(calculate_angle(right_thumb, right_thumb_joint, right_thumb_knuckle))) #right thumb joint
+
+        saved_angles["left_pointer_joint"].append(round(calculate_angle(left_pointer, left_pointer_joint, left_pointer_knuckle))) #left pointer joint
+
+        saved_angles["right_pointer_joint"].append(round(calculate_angle(right_pointer, right_pointer_joint, right_pointer_knuckle))) #right pointer joint
+
+        saved_angles["left_middle_joint"].append(round(calculate_angle(left_middle, left_middle_joint, left_middle_knuckle))) #right middle joint
+
+        saved_angles["right_middle_joint"].append(round(calculate_angle(right_middle, right_middle_joint, right_middle_knuckle))) #right middle joint
+
+        saved_angles["left_ring_joint"].append(round(calculate_angle(left_ring, left_ring_joint, left_ring_knuckle))) #left ring joint
+
+        saved_angles["right_ring_joint"].append(round(calculate_angle(right_ring, right_ring_joint, right_ring_knuckle))) #right ring joint
+
+        saved_angles["left_pinky_joint"].append(round(calculate_angle(left_pinky, left_pinky_joint, left_pinky_knuckle))) #left pinky joint
+
+        saved_angles["right_pinky_joint"].append(round(calculate_angle(right_pinky, right_pinky_joint, right_pinky_knuckle))) #right pinky joint
             
 
 
@@ -103,6 +191,8 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
         if key == ord('q'):
             break
 
+    for key, value in saved_angles.items():
+        print(f"{key}: {value}")
 cv2.destroyAllWindows()
 
 
