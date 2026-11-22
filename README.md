@@ -5,15 +5,6 @@ A computer vision pipeline built with **Python**, **OpenCV**, and **MediaPipe Ho
 
 ---
 
-## 📌 Project Overview
-
-This project provides a lightweight motion-capture workflow:
-1. **Pose & Holistic Detection**: Processes video input using Google's MediaPipe Holistic Landmarker to track human pose, face, and hands.
-
-# MediaPipe Pose Extraction + Motion Replay
-
----
-
 # 📌 Project Overview
 This project provides a lightweight motion-capture workflow:
 1. **Pose & Holistic Detection**: Processes video input using Google's MediaPipe Holistic Landmarker(which is a combination of the Face model, Hand model and Pose Landmark Model).
