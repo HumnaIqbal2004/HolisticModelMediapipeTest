@@ -1,0 +1,7 @@
+Pose_Number,left_elbow,right_elbow,left_shoulder,right_shoulder,left_thumb_joint,right_thumb_joint,left_pointer_joint,right_pointer_joint,left_middle_joint,right_middle_joint,left_ring_joint,right_ring_joint,left_pinky_joint,right_pinky_joint
+1,33,40,142,150,171,164,177,179,178,169,180,180,180,178
+2,7,15,122,127,173,163,179,179,180,178,176,175,175,166
+3,25,33,139,144,171,165,177,178,179,176,180,180,179,176
+4,29,42,141,148,142,144,73,59,81,73,86,80,86,79
+5,20,32,135,141,173,150,88,66,90,83,89,87,85,88
+6,4,18,124,129,149,167,75,66,73,69,70,72,68,70

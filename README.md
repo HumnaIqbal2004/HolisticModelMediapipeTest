@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MediaPipe Pose Extraction & Motion Replay
 
 A computer vision pipeline built with **Python**, **OpenCV**, and **MediaPipe Holistic** to extract landmark coordinates from video keyframes, serialize them into CSV format, and reconstruct custom skeleton animations frame-by-frame.
@@ -8,6 +9,15 @@ A computer vision pipeline built with **Python**, **OpenCV**, and **MediaPipe Ho
 
 This project provides a lightweight motion-capture workflow:
 1. **Pose & Holistic Detection**: Processes video input using Google's MediaPipe Holistic Landmarker to track human pose, face, and hands.
+=======
+# MediaPipe Pose Extraction + Motion Replay
+
+---
+
+# 📌 Project Overview
+This project provides a lightweight motion-capture workflow:
+1. **Pose & Holistic Detection**: Processes video input using Google's MediaPipe Holistic Landmarker(which is a combination of the Face model, Hand model and Pose Landmark Model).
+>>>>>>> 45b84de204e470b2a7b43799a04034a8c5e6c66e
 2. **Selective Landmark Extraction**: Captures specific frames and isolates key landmarks (arms, mouth, hands, etc.).
 3. **Data Serialization**: Saves normalized landmark coordinates `(x, y)` into structured CSV files (`video_pose_data.csv`).
 4. **Standalone Reconstruction & Replay**: Re-reads the serialized CSV data independently to render customizable wireframe/stick-figure animations onto a clean canvas with interactive frame-by-frame stepping.
@@ -15,9 +25,14 @@ This project provides a lightweight motion-capture workflow:
 ---
 
 ## 🚀 Current Features
+<<<<<<< HEAD
 
 - [x] **MediaPipe Holistic Integration**: Tracks body pose, face mesh landmarks, and hand knuckles from MP4 video.
 - [x] **Keyframe Data Extraction**: Captures landmark coordinates at specific timestamps/frame numbers.
+=======
+- [x] **MediaPipe Holistic Integration**: Tracks body pose, face mesh landmarks, and hand knuckles from MP4 video. (This can also be changed to a Live Web Camera)
+- [x] **Keyframe Data Extraction**: Captures landmark coordinates at specific timestamps/frame numbers (Using the `s` key).
+>>>>>>> 45b84de204e470b2a7b43799a04034a8c5e6c66e
 - [x] **CSV Data Logging**: Exports normalized coordinates in a structured `DictReader` format for offline storage and processing.
 - [x] **Custom Skeleton Renderer (`readdict.py`)**: Re-creates and draws connections (shoulders, arms, hands, mouth) onto a solid background without needing the original video or re-running the ML model.
 - [x] **Interactive Frame Stepping**: Manually navigate through extracted keyframes using keyboard controls (`d` for next frame, `q` to quit).
@@ -25,7 +40,10 @@ This project provides a lightweight motion-capture workflow:
 ---
 
 ## 📁 Repository Structure
+<<<<<<< HEAD
 
+=======
+>>>>>>> 45b84de204e470b2a7b43799a04034a8c5e6c66e
 ```text
 ├── assets/
 │   ├── dance3.mp4             # Sample input video for motion tracking
@@ -37,6 +55,7 @@ This project provides a lightweight motion-capture workflow:
 ├── requirements.txt           # Project dependencies
 └── README.md                  # Project documentation
 ```
+<<<<<<< HEAD
 
 ---
 
@@ -104,3 +123,12 @@ This project is actively in development. Planned enhancements:
 
 ## 📄 License
 This project is open source and available under the [MIT License](LICENSE).
+=======
+---
+
+## Future Goals
+This project is still in development, the goal is to use the extracted poses as a pose template for someone to follow through a live webcamera.
+This will be done by comparing pose angles (NumPY)
+
+
+>>>>>>> 45b84de204e470b2a7b43799a04034a8c5e6c66e
