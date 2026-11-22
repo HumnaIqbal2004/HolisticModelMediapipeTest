@@ -7,30 +7,18 @@ import ast
 blank = cv2.imread('assets/Solid_black.png')
 height, width, _ = blank.shape
 font = cv2.FONT_HERSHEY_SCRIPT_SIMPLEX
-saved_angles = {"left_elbow": [],
-                "right_elbow": [],
 
-                "left_shoulder": [],
-                "right_shoulder": [],
+saved_angles = [ ]
 
-                "left_thumb_joint" : [],
-                "right_thumb_joint" : [],
+              
 
-                "left_pointer_joint" : [],
-                "right_pointer_joint" : [],
-
-                "left_middle_joint" : [],
-                "right_middle_joint" : [],
-
-                "left_ring_joint" : [],
-                "right_ring_joint" : [],
-
-                "left_pinky_joint" : [],
-                "right_pinky_joint" : []
-                
-                }
 
 def calculate_angle(a, b, c):
+
+    if a == None or b == None or c == None:
+        return None
+        
+    
     a = np.array(a)
     b = np.array(b)
     c = np.array(c)
@@ -56,6 +44,7 @@ def calculate_angle(a, b, c):
     angle_deg = np.degrees(angle_rad)
 
     return angle_deg
+
     
 
 
@@ -64,7 +53,7 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
     reader = csv.DictReader(file)
 
         
-    for row in reader:
+    for pose, row in enumerate(reader, start=1):
 
         frame = blank.copy()
 
@@ -149,7 +138,34 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
 
             
         
-        
+        poses = {
+        "Pose_Number": pose,
+        "left_elbow": round(calculate_angle(left_shoulder, left_elbow, left_wrist)),
+        "right_elbow": round(calculate_angle(right_shoulder, right_elbow, right_wrist)),
+
+        "left_shoulder": round(calculate_angle(right_shoulder, left_shoulder, left_elbow)),
+        "right_shoulder": round(calculate_angle(left_shoulder, right_shoulder, right_elbow)),
+
+        "left_thumb_joint": round(calculate_angle(left_thumb, left_thumb_joint, left_thumb_knuckle)),               
+        "right_thumb_joint": round(calculate_angle(right_thumb, right_thumb_joint, right_thumb_knuckle)),
+
+        "left_pointer_joint": round(calculate_angle(left_pointer, left_pointer_joint, left_pointer_knuckle)),
+        "right_pointer_joint": round(calculate_angle(right_pointer, right_pointer_joint, right_pointer_knuckle)),
+
+        "left_middle_joint": round(calculate_angle(left_middle, left_middle_joint, left_middle_knuckle)),
+        "right_middle_joint": round(calculate_angle(right_middle, right_middle_joint, right_middle_knuckle)),
+
+        "left_ring_joint": round(calculate_angle(left_ring, left_ring_joint, left_ring_knuckle)),
+        "right_ring_joint": round(calculate_angle(right_ring, right_ring_joint, right_ring_knuckle)),
+
+        "left_pinky_joint": round(calculate_angle(left_pinky, left_pinky_joint, left_pinky_knuckle)),
+        "right_pinky_joint": round(calculate_angle(right_pinky, right_pinky_joint, right_pinky_knuckle))
+
+        }
+
+        saved_angles.append(poses)
+
+        """
         saved_angles["left_elbow"].append(round(calculate_angle(left_shoulder, left_elbow, left_wrist))) #left elbow angle
         
         saved_angles["left_shoulder"].append(round(calculate_angle(right_shoulder, left_shoulder, left_elbow))) #left shoulder angle
@@ -177,11 +193,13 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
         saved_angles["left_pinky_joint"].append(round(calculate_angle(left_pinky, left_pinky_joint, left_pinky_knuckle))) #left pinky joint
 
         saved_angles["right_pinky_joint"].append(round(calculate_angle(right_pinky, right_pinky_joint, right_pinky_knuckle))) #right pinky joint
-            
+        """            
 
 
 
         cv2.imshow("drawing", frame)
+
+
 
         while True:
             key = cv2.waitKey(0)
@@ -191,8 +209,11 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
         if key == ord('q'):
             break
 
-    for key, value in saved_angles.items():
-        print(f"{key}: {value}")
+    with open("saved_angles.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=poses.keys())
+        writer.writeheader()
+        writer.writerows(saved_angles)
+
 cv2.destroyAllWindows()
 
 
