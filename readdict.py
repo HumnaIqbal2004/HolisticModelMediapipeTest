@@ -6,6 +6,31 @@ import ast
 
 blank = cv2.imread('assets/Solid_black.png')
 height, width, _ = blank.shape
+font = cv2.FONT_HERSHEY_SCRIPT_SIMPLEX
+
+def calculate_angle(a, b, c):
+    a = np.array(a)
+    b = np.array(b)
+    c = np.array(c)
+
+    arrow_one = b - a
+    arrow_two = b - c
+
+
+    arrow_one_length = np.linalg.norm(arrow_one)
+    arrow_two_length = np.linalg.norm(arrow_two)
+    
+    dot_product = np.dot(arrow_one, arrow_two)
+
+    cosine = dot_product / (arrow_one_length * arrow_two_length)
+    clipped = np.clip(cosine, -1.0, 1)
+    angle_rad = np.arccos(clipped)
+    angle_deg = np.degrees(angle_rad)
+
+    return angle_deg
+    
+
+
 
 with open("video_pose_data.csv", mode="r", newline="") as file:
     reader = csv.DictReader(file)
@@ -14,6 +39,18 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
     for row in reader:
 
         frame = blank.copy()
+
+        left_shoulder = ast.literal_eval(row['left_shoulder'])
+        left_elbow = ast.literal_eval(row['left_elbow'])
+        left_wrist = ast.literal_eval(row['left_wrist'])
+
+        right_shoulder = ast.literal_eval(row['right_shoulder'])
+        right_elbow = ast.literal_eval(row['right_elbow'])
+        right_wrist = ast.literal_eval(row['right_wrist'])
+
+
+ 
+
         Body_drawn = [
                 (ast.literal_eval(row['left_shoulder']), ast.literal_eval(row['right_shoulder'])), #Shoulder
                 (ast.literal_eval(row['left_shoulder']), ast.literal_eval(row['left_elbow'])), (ast.literal_eval(row['left_elbow']), ast.literal_eval(row['left_wrist'])), #left arm
@@ -38,10 +75,23 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
                 
             ]
 
+        
+
         for pt1, pt2 in Body_drawn:
             x1, y1 = int(pt1[0] * width), int(pt1[1] * height)
             x2, y2 = int(pt2[0] * width), int(pt2[1] * height)
             cv2.line(frame, (x1, y1), (x2, y2), (255, 255, 191), 1)
+
+            
+        
+        cv2.putText(frame, f"{round(calculate_angle(left_shoulder, left_elbow, left_wrist)), 2}", (int((left_elbow[0] * width) - 30), int(left_elbow[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
+        cv2.putText(frame, f"{round(calculate_angle(right_shoulder, left_shoulder, left_elbow)), 2}", (int((left_shoulder[0] * width) - 30), int(left_shoulder[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
+        
+        cv2.putText(frame, f"{round(calculate_angle(right_shoulder, right_elbow, right_wrist)), 2}", (int((right_elbow[0] * width) - 30), int(right_elbow[1] * height)), font, 0.4, (255, 255, 255), 3, lineType=cv2.LINE_AA)
+
+            
+
+
 
         cv2.imshow("drawing", frame)
 
