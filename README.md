@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # MediaPipe Pose Extraction & Motion Replay
 
 A computer vision pipeline built with **Python**, **OpenCV**, and **MediaPipe Holistic** to extract landmark coordinates from video keyframes, serialize them into CSV format, and reconstruct custom skeleton animations frame-by-frame.
