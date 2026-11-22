@@ -119,11 +119,7 @@ This project is actively in development. Planned enhancements:
 - [ ] Export motion capture data into 3D / animation formats (e.g., Blender, BVH, or JSON).
 - [ ] Add a visual timeline / scrubber UI.
 
----
 
-## 📄 License
-This project is open source and available under the [MIT License](LICENSE).
-=======
 ---
 
 ## Future Goals
