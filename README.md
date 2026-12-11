@@ -4,6 +4,8 @@
 A computer vision pipeline built with **Python**, **OpenCV**, and **MediaPipe Holistic** to extract landmark coordinates from video keyframes, serialize them into CSV format, and reconstruct custom skeleton animations frame-by-frame.
 
 ---
+For linkedin: files that matter: main.py, readdict.py and pose_angle.py
+---
 
 # 📌 Project Overview
 This project provides a lightweight motion-capture workflow:
