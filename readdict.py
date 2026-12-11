@@ -10,7 +10,15 @@ font = cv2.FONT_HERSHEY_SCRIPT_SIMPLEX
 
 saved_angles = [ ]
 
-              
+def get_point(row, key):
+    val = row.get(key, "")
+    if not val:
+        return None
+    return ast.literal_eval(val)
+def safe_round(angle):
+    if angle is None:
+        return None
+    return round(angle)              
 
 
 def calculate_angle(a, b, c):
@@ -38,6 +46,9 @@ def calculate_angle(a, b, c):
     
     dot_product = np.dot(arrow_one, arrow_two)
 
+    if arrow_one_length == 0 or arrow_two_length == 0:
+        return None
+
     cosine = dot_product / (arrow_one_length * arrow_two_length)
     clipped = np.clip(cosine, -1.0, 1)
     angle_rad = np.arccos(clipped)
@@ -57,81 +68,84 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
 
         frame = blank.copy()
 
-        left_shoulder = ast.literal_eval(row['left_shoulder'])
-        left_elbow = ast.literal_eval(row['left_elbow'])
-        left_wrist = ast.literal_eval(row['left_wrist'])
+        left_shoulder = get_point(row, 'left_shoulder')
+        left_elbow = get_point(row, 'left_elbow')
+        left_wrist = get_point(row, 'left_wrist')
 
-        right_shoulder = ast.literal_eval(row['right_shoulder'])
-        right_elbow = ast.literal_eval(row['right_elbow'])
-        right_wrist = ast.literal_eval(row['right_wrist'])
+        right_shoulder = get_point(row, 'right_shoulder')
+        right_elbow = get_point(row, 'right_elbow')
+        right_wrist = get_point(row, 'right_wrist')
 
-        left_thumb_knuckle = ast.literal_eval(row['left_thumb_knuckle'])
-        left_thumb_joint = ast.literal_eval(row['left_thumb_joint'])
-        left_thumb = ast.literal_eval(row['left_thumb'])
+        left_thumb_knuckle = get_point(row, 'left_thumb_knuckle')
+        left_thumb_joint = get_point(row, 'left_thumb_joint')
+        left_thumb = get_point(row, 'left_thumb')
 
-        left_pointer_knuckle = ast.literal_eval(row['left_pointer_knuckle'])
-        left_pointer_joint = ast.literal_eval(row['left_pointer_joint'])
-        left_pointer = ast.literal_eval(row['left_pointer'])
+        left_pointer_knuckle = get_point(row, 'left_pointer_knuckle')
+        left_pointer_joint = get_point(row, 'left_pointer_joint')
+        left_pointer = get_point(row, 'left_pointer')
 
-        left_middle_knuckle = ast.literal_eval(row['left_middle_knuckle'])
-        left_middle_joint = ast.literal_eval(row['left_middle_joint'])
-        left_middle = ast.literal_eval(row['left_middle'])
+        left_middle_knuckle = get_point(row, 'left_middle_knuckle')
+        left_middle_joint = get_point(row, 'left_middle_joint')
+        left_middle = get_point(row, 'left_middle')
 
-        left_ring_knuckle = ast.literal_eval(row['left_ring_knuckle'])
-        left_ring_joint = ast.literal_eval(row['left_ring_joint'])
-        left_ring = ast.literal_eval(row['left_ring'])
+        left_ring_knuckle = get_point(row, 'left_ring_knuckle')
+        left_ring_joint = get_point(row, 'left_ring_joint')
+        left_ring = get_point(row, 'left_ring')
 
-        left_pinky_knuckle = ast.literal_eval(row['left_pinky_knuckle'])
-        left_pinky_joint = ast.literal_eval(row['left_pinky_joint'])
-        left_pinky = ast.literal_eval(row['left_pinky'])
+        left_pinky_knuckle = get_point(row, 'left_pinky_knuckle')
+        left_pinky_joint = get_point(row, 'left_pinky_joint')
+        left_pinky = get_point(row, 'left_pinky')
 
-        right_thumb_knuckle = ast.literal_eval(row['right_thumb_knuckle'])
-        right_thumb_joint = ast.literal_eval(row['right_thumb_joint'])
-        right_thumb = ast.literal_eval(row['right_thumb'])
+        right_thumb_knuckle = get_point(row, 'right_thumb_knuckle')
+        right_thumb_joint = get_point(row, 'right_thumb_joint')
+        right_thumb = get_point(row, 'right_thumb')
 
-        right_pointer_knuckle = ast.literal_eval(row['right_pointer_knuckle'])
-        right_pointer_joint = ast.literal_eval(row['right_pointer_joint'])
-        right_pointer = ast.literal_eval(row['right_pointer'])
+        right_pointer_knuckle = get_point(row, 'right_pointer_knuckle')
+        right_pointer_joint = get_point(row, 'right_pointer_joint')
+        right_pointer = get_point(row, 'right_pointer')
 
-        right_middle_knuckle = ast.literal_eval(row['right_middle_knuckle'])
-        right_middle_joint = ast.literal_eval(row['right_middle_joint'])
-        right_middle = ast.literal_eval(row['right_middle'])
+        right_middle_knuckle = get_point(row, 'right_middle_knuckle')
+        right_middle_joint = get_point(row, 'right_middle_joint')
+        right_middle = get_point(row, 'right_middle')
 
-        right_ring_knuckle = ast.literal_eval(row['right_ring_knuckle'])
-        right_ring_joint = ast.literal_eval(row['right_ring_joint'])
-        right_ring = ast.literal_eval(row['right_ring'])
+        right_ring_knuckle = get_point(row, 'right_ring_knuckle')
+        right_ring_joint = get_point(row, 'right_ring_joint')
+        right_ring = get_point(row, 'right_ring')
 
-        right_pinky_knuckle = ast.literal_eval(row['right_pinky_knuckle'])
-        right_pinky_joint = ast.literal_eval(row['right_pinky_joint'])
-        right_pinky = ast.literal_eval(row['right_pinky'])
+        right_pinky_knuckle = get_point(row, 'right_pinky_knuckle')
+        right_pinky_joint = get_point(row, 'right_pinky_joint')
+        right_pinky = get_point(row, 'right_pinky')
  
 
         Body_drawn = [
-                (ast.literal_eval(row['left_shoulder']), ast.literal_eval(row['right_shoulder'])), #Shoulder
-                (ast.literal_eval(row['left_shoulder']), ast.literal_eval(row['left_elbow'])), (ast.literal_eval(row['left_elbow']), ast.literal_eval(row['left_wrist'])), #left arm
-                (ast.literal_eval(row['right_shoulder']), ast.literal_eval(row['right_elbow'])), (ast.literal_eval(row['right_elbow']), ast.literal_eval(row['right_wrist'])), #right arm
+                (get_point(row, 'left_shoulder'), get_point(row, 'right_shoulder')), #Shoulder
+                (get_point(row, 'left_shoulder'), get_point(row, 'left_elbow')), (get_point(row, 'left_elbow'), get_point(row, 'left_wrist')), #left arm
+                (get_point(row, 'right_shoulder'), get_point(row, 'right_elbow')), (get_point(row, 'right_elbow'), get_point(row, 'right_wrist')), #right arm
 
-                (ast.literal_eval(row['inner_corner_right']), ast.literal_eval(row['center_top'])), (ast.literal_eval(row['inner_corner_right']), ast.literal_eval(row['center_bottom'])), (ast.literal_eval(row['inner_corner_left']), ast.literal_eval(row['center_top'])), (ast.literal_eval(row['inner_corner_left']), ast.literal_eval(row['center_bottom'])), #mouth
+                (get_point(row, 'inner_corner_right'), get_point(row, 'center_top')), (get_point(row, 'inner_corner_right'), get_point(row, 'center_bottom')), (get_point(row, 'inner_corner_left'), get_point(row, 'center_top')), (get_point(row, 'inner_corner_left'), get_point(row, 'center_bottom')), #mouth
 
-                (ast.literal_eval(row['hand_wrist_L']), ast.literal_eval(row['left_thumb_knuckle'])), (ast.literal_eval(row['hand_wrist_L']), ast.literal_eval(row['left_pointer_knuckle'])), (ast.literal_eval(row['hand_wrist_L']), ast.literal_eval(row['left_pinky_knuckle'])), (ast.literal_eval(row['left_pointer_knuckle']), ast.literal_eval(row['left_pinky_knuckle'])), #Left Hand
-                (ast.literal_eval(row['left_thumb_knuckle']), ast.literal_eval(row['left_thumb_joint'])), (ast.literal_eval(row['left_thumb_joint']), ast.literal_eval(row['left_thumb'])), #Left Thumb
-                (ast.literal_eval(row['left_pointer_knuckle']), ast.literal_eval(row['left_pointer_joint'])), (ast.literal_eval(row['left_pointer_joint']), ast.literal_eval(row['left_pointer'])), #Left Pointer
-                (ast.literal_eval(row['left_middle_knuckle']), ast.literal_eval(row['left_middle_joint'])), (ast.literal_eval(row['left_middle_joint']), ast.literal_eval(row['left_middle'])), #left middle
-                (ast.literal_eval(row['left_ring_knuckle']), ast.literal_eval(row['left_ring_joint'])), (ast.literal_eval(row['left_ring_joint']), ast.literal_eval(row['left_ring'])), #left ring
-                (ast.literal_eval(row['left_pinky_knuckle']), ast.literal_eval(row['left_pinky_joint'])), (ast.literal_eval(row['left_pinky_joint']), ast.literal_eval(row['left_pinky'])), #left pinky
+                (get_point(row, 'hand_wrist_L'), get_point(row, 'left_thumb_knuckle')), (get_point(row, 'hand_wrist_L'), get_point(row, 'left_pointer_knuckle')), (get_point(row, 'hand_wrist_L'), get_point(row, 'left_pinky_knuckle')), (get_point(row, 'left_pointer_knuckle'), get_point(row, 'left_pinky_knuckle')), #Left Hand
+                (get_point(row, 'left_thumb_knuckle'), get_point(row, 'left_thumb_joint')), (get_point(row, 'left_thumb_joint'), get_point(row, 'left_thumb')), #Left Thumb
+                (get_point(row, 'left_pointer_knuckle'), get_point(row, 'left_pointer_joint')), (get_point(row, 'left_pointer_joint'), get_point(row, 'left_pointer')), #Left Pointer
+                (get_point(row, 'left_middle_knuckle'), get_point(row, 'left_middle_joint')), (get_point(row, 'left_middle_joint'), get_point(row, 'left_middle')), #left middle
+                (get_point(row, 'left_ring_knuckle'), get_point(row, 'left_ring_joint')), (get_point(row, 'left_ring_joint'), get_point(row, 'left_ring')), #left ring
+                (get_point(row, 'left_pinky_knuckle'), get_point(row, 'left_pinky_joint')), (get_point(row, 'left_pinky_joint'), get_point(row, 'left_pinky')), #left pinky
 
-                (ast.literal_eval(row['hand_wrist_R']), ast.literal_eval(row['right_thumb_knuckle'])), (ast.literal_eval(row['hand_wrist_R']), ast.literal_eval(row['right_pointer_knuckle'])), (ast.literal_eval(row['hand_wrist_R']), ast.literal_eval(row['right_pinky_knuckle'])), (ast.literal_eval(row['right_pointer_knuckle']), ast.literal_eval(row['right_pinky_knuckle'])), #Right Hand
-                (ast.literal_eval(row['right_thumb_knuckle']), ast.literal_eval(row['right_thumb_joint'])), (ast.literal_eval(row['right_thumb_joint']), ast.literal_eval(row['right_thumb'])), #right Thumb
-                (ast.literal_eval(row['right_pointer_knuckle']), ast.literal_eval(row['right_pointer_joint'])), (ast.literal_eval(row['right_pointer_joint']), ast.literal_eval(row['right_pointer'])), #right Pointer
-                (ast.literal_eval(row['right_middle_knuckle']), ast.literal_eval(row['right_middle_joint'])), (ast.literal_eval(row['right_middle_joint']), ast.literal_eval(row['right_middle'])), #right middle
-                (ast.literal_eval(row['right_ring_knuckle']), ast.literal_eval(row['right_ring_joint'])), (ast.literal_eval(row['right_ring_joint']), ast.literal_eval(row['right_ring'])), #right ring
-                (ast.literal_eval(row['right_pinky_knuckle']), ast.literal_eval(row['right_pinky_joint'])), (ast.literal_eval(row['right_pinky_joint']), ast.literal_eval(row['right_pinky'])), #right pinky
+                (get_point(row, 'hand_wrist_R'), get_point(row, 'right_thumb_knuckle')), (get_point(row, 'hand_wrist_R'), get_point(row, 'right_pointer_knuckle')), (get_point(row, 'hand_wrist_R'), get_point(row, 'right_pinky_knuckle')), (get_point(row, 'right_pointer_knuckle'), get_point(row, 'right_pinky_knuckle')), #Right Hand
+                (get_point(row, 'right_thumb_knuckle'), get_point(row, 'right_thumb_joint')), (get_point(row, 'right_thumb_joint'), get_point(row, 'right_thumb')), #right Thumb
+                (get_point(row, 'right_pointer_knuckle'), get_point(row, 'right_pointer_joint')), (get_point(row, 'right_pointer_joint'), get_point(row, 'right_pointer')), #right Pointer
+                (get_point(row, 'right_middle_knuckle'), get_point(row, 'right_middle_joint')), (get_point(row, 'right_middle_joint'), get_point(row, 'right_middle')), #right middle
+                (get_point(row, 'right_ring_knuckle'), get_point(row, 'right_ring_joint')), (get_point(row, 'right_ring_joint'), get_point(row, 'right_ring')), #right ring
+                (get_point(row, 'right_pinky_knuckle'), get_point(row, 'right_pinky_joint')), (get_point(row, 'right_pinky_joint'), get_point(row, 'right_pinky')), #right pinky
                 
             ]
 
         
 
         for pt1, pt2 in Body_drawn:
+
+            if pt1 is None or pt2 is None:
+                continue
             x1, y1 = int(pt1[0] * width), int(pt1[1] * height)
             x2, y2 = int(pt2[0] * width), int(pt2[1] * height)
             cv2.line(frame, (x1, y1), (x2, y2), (255, 255, 191), 1)
@@ -140,26 +154,26 @@ with open("video_pose_data.csv", mode="r", newline="") as file:
         
         poses = {
         "Pose_Number": pose,
-        "left_elbow": round(calculate_angle(left_shoulder, left_elbow, left_wrist)),
-        "right_elbow": round(calculate_angle(right_shoulder, right_elbow, right_wrist)),
+        "left_elbow": safe_round(calculate_angle(left_shoulder, left_elbow, left_wrist)),
+        "right_elbow": safe_round(calculate_angle(right_shoulder, right_elbow, right_wrist)),
 
-        "left_shoulder": round(calculate_angle(right_shoulder, left_shoulder, left_elbow)),
-        "right_shoulder": round(calculate_angle(left_shoulder, right_shoulder, right_elbow)),
+        "left_shoulder": safe_round(calculate_angle(right_shoulder, left_shoulder, left_elbow)),
+        "right_shoulder": safe_round(calculate_angle(left_shoulder, right_shoulder, right_elbow)),
 
-        "left_thumb_joint": round(calculate_angle(left_thumb, left_thumb_joint, left_thumb_knuckle)),               
-        "right_thumb_joint": round(calculate_angle(right_thumb, right_thumb_joint, right_thumb_knuckle)),
+        "left_thumb_joint": safe_round(calculate_angle(left_thumb, left_thumb_joint, left_thumb_knuckle)),               
+        "right_thumb_joint": safe_round(calculate_angle(right_thumb, right_thumb_joint, right_thumb_knuckle)),
 
-        "left_pointer_joint": round(calculate_angle(left_pointer, left_pointer_joint, left_pointer_knuckle)),
-        "right_pointer_joint": round(calculate_angle(right_pointer, right_pointer_joint, right_pointer_knuckle)),
+        "left_pointer_joint": safe_round(calculate_angle(left_pointer, left_pointer_joint, left_pointer_knuckle)),
+        "right_pointer_joint": safe_round(calculate_angle(right_pointer, right_pointer_joint, right_pointer_knuckle)),
 
-        "left_middle_joint": round(calculate_angle(left_middle, left_middle_joint, left_middle_knuckle)),
-        "right_middle_joint": round(calculate_angle(right_middle, right_middle_joint, right_middle_knuckle)),
+        "left_middle_joint": safe_round(calculate_angle(left_middle, left_middle_joint, left_middle_knuckle)),
+        "right_middle_joint": safe_round(calculate_angle(right_middle, right_middle_joint, right_middle_knuckle)),
 
-        "left_ring_joint": round(calculate_angle(left_ring, left_ring_joint, left_ring_knuckle)),
-        "right_ring_joint": round(calculate_angle(right_ring, right_ring_joint, right_ring_knuckle)),
+        "left_ring_joint": safe_round(calculate_angle(left_ring, left_ring_joint, left_ring_knuckle)),
+        "right_ring_joint": safe_round(calculate_angle(right_ring, right_ring_joint, right_ring_knuckle)),
 
-        "left_pinky_joint": round(calculate_angle(left_pinky, left_pinky_joint, left_pinky_knuckle)),
-        "right_pinky_joint": round(calculate_angle(right_pinky, right_pinky_joint, right_pinky_knuckle))
+        "left_pinky_joint": safe_round(calculate_angle(left_pinky, left_pinky_joint, left_pinky_knuckle)),
+        "right_pinky_joint": safe_round(calculate_angle(right_pinky, right_pinky_joint, right_pinky_knuckle))
 
         }
 
